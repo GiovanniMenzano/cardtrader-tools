@@ -61,12 +61,13 @@ class CardTraderClientTest {
 		mockServer.expect(requestTo("https://api.cardtrader.com/api/v2/wishlists"))
 				.andExpect(method(HttpMethod.POST))
 				.andExpect(header("Content-Type", "application/json"))
+				.andExpect(header("Authorization", "Bearer fake-token"))
 				.andExpect(content().json(expectedRequestJson))
 				.andRespond(withStatus(HttpStatus.CREATED)
 						.contentType(MediaType.APPLICATION_JSON)
 						.body(mockResponseJson));
 
-		WishlistResponse response = client.createWishlist(listName, cards, isPublic);
+		WishlistResponse response = client.createWishlist(listName, cards, null, isPublic);
 
 		assertThat(response.success()).isTrue();
 		assertThat(response.wishlistId()).isEqualTo("123");
@@ -89,7 +90,7 @@ class CardTraderClientTest {
 						.contentType(MediaType.APPLICATION_JSON)
 						.body(errorJson));
 
-		assertThatThrownBy(() -> client.createWishlist(listName, cards, false))
+		assertThatThrownBy(() -> client.createWishlist(listName, cards, null, false))
 				.isInstanceOf(CardTraderApiException.class)
 				.hasMessageContaining("Errore CardTrader API (HTTP 422)");
 

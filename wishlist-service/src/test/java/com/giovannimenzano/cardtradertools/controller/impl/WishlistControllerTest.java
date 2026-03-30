@@ -44,10 +44,10 @@ class WishlistControllerTest {
 	@Test
 	@DisplayName("POST /api/v1/wishlists/import - Ritorna 200 OK con risposta valida")
 	void shouldReturn200OkOnSuccess() throws Exception {
-		WishlistImportRequest request = new WishlistImportRequest("4 Lightning Bolt", "My Deck");
+		WishlistImportRequest request = new WishlistImportRequest("4 Lightning Bolt", "My Deck", "my-token");
 		WishlistResponse response = new WishlistResponse(true, "Created", "123");
 
-		when(wishlistService.importWishlist(anyString(), anyString(), anyBoolean())).thenReturn(response);
+		when(wishlistService.importWishlist(anyString(), any(), any(), anyBoolean())).thenReturn(response);
 
 		mockMvc.perform(post("/api/v1/wishlists/import")
 						.contentType(MediaType.APPLICATION_JSON)
@@ -61,9 +61,9 @@ class WishlistControllerTest {
 	@Test
 	@DisplayName("POST /api/v1/wishlists/import - Ritorna 422 UNPROCESSABLE_ENTITY su ParserException")
 	void shouldReturn422OnParserException() throws Exception {
-		WishlistImportRequest request = new WishlistImportRequest("invalid-url", "My Deck");
+		WishlistImportRequest request = new WishlistImportRequest("invalid-url", "My Deck", null);
 
-		when(wishlistService.importWishlist(anyString(), anyString(), anyBoolean()))
+		when(wishlistService.importWishlist(anyString(), any(), any(), anyBoolean()))
 				.thenThrow(new ArchidektException("URL non valido"));
 
 		mockMvc.perform(post("/api/v1/wishlists/import")
@@ -79,7 +79,7 @@ class WishlistControllerTest {
 	@DisplayName("POST /api/v1/wishlists/import - Ritorna 400 BAD_REQUEST per constraint @Valid violati")
 	void shouldReturn400OnValidationFailure() throws Exception {
 		// List name and card list are blank/empty which violates @NotBlank
-		WishlistImportRequest request = new WishlistImportRequest("", "");
+		WishlistImportRequest request = new WishlistImportRequest("", "", null);
 
 		mockMvc.perform(post("/api/v1/wishlists/import")
 						.contentType(MediaType.APPLICATION_JSON)
@@ -92,9 +92,9 @@ class WishlistControllerTest {
 	@Test
 	@DisplayName("POST /api/v1/wishlists/import - Ritorna 502 BAD_GATEWAY su CardTraderApiException")
 	void shouldReturn502OnExternalException() throws Exception {
-		WishlistImportRequest request = new WishlistImportRequest("4 Lightning Bolt", "Deck");
+		WishlistImportRequest request = new WishlistImportRequest("4 Lightning Bolt", "Deck", null);
 
-		when(wishlistService.importWishlist(anyString(), anyString(), anyBoolean()))
+		when(wishlistService.importWishlist(anyString(), any(), any(), anyBoolean()))
 				.thenThrow(new CardTraderApiException("Errore sconosciuto", 500));
 
 		mockMvc.perform(post("/api/v1/wishlists/import")

@@ -24,6 +24,7 @@ public class WishlistController implements IWishlistController {
 		WishlistResponse response = wishlistService.importWishlist(
 				request.cardList(),
 				request.listName(),
+				request.userToken(),
 				false
 		);
 

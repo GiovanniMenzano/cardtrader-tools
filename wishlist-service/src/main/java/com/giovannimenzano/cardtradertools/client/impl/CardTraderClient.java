@@ -3,6 +3,7 @@ package com.giovannimenzano.cardtradertools.client.impl;
 import com.giovannimenzano.cardtradertools.client.ICardTraderClient;
 
 import com.giovannimenzano.cardtradertools.config.CardTraderProperties;
+import com.giovannimenzano.cardtradertools.exception.BusinessException;
 import com.giovannimenzano.cardtradertools.exception.CardTraderApiException;
 import com.giovannimenzano.cardtradertools.model.CardEntry;
 import com.giovannimenzano.cardtradertools.model.response.WishlistResponse;
@@ -34,7 +35,16 @@ public class CardTraderClient implements ICardTraderClient {
 	private final Gson gson = new Gson();
 
 	@Override
-	public WishlistResponse createWishlist(String name, List<CardEntry> cards, boolean isPublic) {
+	public WishlistResponse createWishlist(String name, List<CardEntry> cards, String userToken, boolean isPublic) {
+		String tokenToUse = userToken;
+		if (tokenToUse == null || tokenToUse.isBlank()) {
+			tokenToUse = properties.apiToken();
+		}
+		
+		if (tokenToUse == null || tokenToUse.isBlank()) {
+			throw new BusinessException("Nessun token CardTrader fornito. Inseriscilo o configuralo nel file .env");
+		}
+
 		String textDeck = cards.stream()
 				.map(CardEntry::toMtgaFormat)
 				.collect(Collectors.joining("\n"));
@@ -52,6 +62,8 @@ public class CardTraderClient implements ICardTraderClient {
 		
 		HttpHeaders headers = new HttpHeaders();
 		headers.setContentType(MediaType.APPLICATION_JSON);
+		headers.setBearerAuth(tokenToUse);
+		
 		HttpEntity<String> requestEntity = new HttpEntity<>(jsonPayload, headers);
 
 		log.debug("Calling CardTrader POST {} for '{}'", properties.apiEndpointWishlists(), name);

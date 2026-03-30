@@ -32,7 +32,7 @@ public class WishlistService implements IWishlistService {
 	}
 
 	@Override
-	public WishlistResponse importWishlist(String input, String name, boolean isPublic) {
+	public WishlistResponse importWishlist(String input, String name, String userToken, boolean isPublic) {
 		if (input == null || input.isBlank()) {
 			throw new BusinessException("Il campo 'cardList' non può essere vuoto.");
 		}
@@ -61,7 +61,7 @@ public class WishlistService implements IWishlistService {
 		}
 
 		log.info("Trovate {} carte, creazione wishlist '{}'...", cards.size(), finalName);
-		return cardTraderClient.createWishlist(finalName, cards, isPublic);
+		return cardTraderClient.createWishlist(finalName, cards, userToken, isPublic);
 	}
 
 	SourceType detectSourceType(String input) {

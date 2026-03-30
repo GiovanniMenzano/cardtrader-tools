@@ -7,5 +7,7 @@ public record WishlistImportRequest(
 		@NotBlank(message = "Il testo della lista o il link non può essere vuoto")
 		String cardList,
 
-		String listName
+		String listName,
+		
+		String userToken
 ) {}

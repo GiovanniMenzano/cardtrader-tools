@@ -7,7 +7,7 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 @ConfigurationProperties(prefix = "cardtrader")
 public record CardTraderProperties(
-		@NotBlank String apiToken,
+		String apiToken,
 		@NotBlank String apiBaseUrl,
 		@NotBlank String apiEndpointWishlists
 ) {}

@@ -19,7 +19,6 @@ public class RestTemplateConfig {
 		return builder
 			.rootUri(properties.apiBaseUrl())
 			.additionalInterceptors((request, body, execution) -> {
-				request.getHeaders().add("Authorization", "Bearer " + properties.apiToken());
 				request.getHeaders().add("Accept", "application/json");
 				request.getHeaders().add("Content-Type", "application/json");
 				return execution.execute(request, body);

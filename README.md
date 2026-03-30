@@ -1,17 +1,17 @@
 # cardtrader-tools
 
-Strumento per importare liste carte (mazzi, wishlist) su [CardTrader](https://www.cardtrader.com/) a partire da diverse sorgenti: URL di Archidekt, file CSV, o testo semplice in formato MTGA.
+A tool to import card lists (decks, wishlists) directly into [CardTrader](https://www.cardtrader.com/) from various sources: Archidekt URLs, CSV files, or MTGA-formatted plain text.
 
-Nasce come script a riga di comando e viene poi rielaborato come applicazione full-stack con backend REST e interfaccia web.
+Originally conceived as a command-line script, it has been evolved into a full-stack application with a REST backend and a modern web interface.
 
 ---
 
-## Tecnologie
+## Technologies
 
 **Backend** (`wishlist-service/`)
 - Java 17 + Spring Boot 3.2
 - Spring Web, Spring Validation, Spring AOP, Spring Actuator
-- Spring Retry (gestione resiliente delle chiamate HTTP)
+- Spring Retry
 - Gson, Lombok
 - JUnit 5, Mockito, AssertJ
 
@@ -20,19 +20,20 @@ Nasce come script a riga di comando e viene poi rielaborato come applicazione fu
 - Vite
 - Tailwind CSS v4
 - Axios
+- Lucide React (Icons)
 
 ---
 
-## Prerequisiti
+## Prerequisites
 
 - Java 17+
 - Maven 3.8+
-- Node.js 18+ e npm
-- Un account CardTrader con un **Personal Access Token** (recuperabile dalle impostazioni del profilo)
+- Node.js 18+ and npm
+- A CardTrader account with a **Personal Access Token** (available in your profile settings)
 
 ---
 
-## Avvio
+## Getting Started
 
 ### 1. Backend
 
@@ -40,20 +41,20 @@ Nasce come script a riga di comando e viene poi rielaborato come applicazione fu
 cd wishlist-service
 ```
 
-Crea un file `.env` nella stessa cartella:
+Create a `.env` file in the same directory (optional, you can also paste the token directly in the Web UI):
 
 ```
-CARDTRADER_TOKEN=il-tuo-token
+CARDTRADER_TOKEN=your-personal-access-token
 ```
 
-Avvia il server:
+Start the server:
 
 ```bash
 mvn spring-boot:run
 ```
 
-Il servizio è disponibile su `http://localhost:8080`.  
-Documentazione API (Swagger): `http://localhost:8080/swagger-ui.html`
+The service will be available at `http://localhost:8080`.  
+API Documentation (Swagger): `http://localhost:8080/swagger-ui.html`
 
 ### 2. Frontend
 
@@ -63,36 +64,39 @@ npm install
 npm run dev
 ```
 
-L'interfaccia è disponibile su `http://localhost:5173`.
+The interface will be available at `http://localhost:5173`.
 
-> **Nota per Windows:** se PowerShell blocca `npm`, eseguire prima:
-> `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`
-
----
-
-## Utilizzo
-
-1. Apri l'interfaccia web
-2. Inserisci un nome per la wishlist
-3. Incolla la lista in uno dei formati supportati (vedi sotto)
-4. Fai clic su **Importa**
-
-L'applicazione parserà la lista e creerà automaticamente la wishlist sul tuo account CardTrader.
+> **Windows Note:** If PowerShell blocks `npm` with an execution policy error, you can bypass it by running the commands via `cmd`:
+> ```powershell
+> cmd.exe /c "npm install"
+> cmd.exe /c "npm run dev"
+> ```
 
 ---
 
-## Formati supportati
+## How to Use
 
-| Sorgente | Formato |
+1. Open the web interface.
+2. Enter a name for your wishlist (optional; the tool will generate one automatically if left empty, or use the Archidekt deck name).
+3. Paste the list in one of the supported formats (see below).
+4. Click **Create Wishlist on CardTrader**.
+
+The application will parse the list and automatically create the wishlist on your CardTrader account.
+
+---
+
+## Supported Formats
+
+| Source | Format |
 |---|---|
-| **Testo MTGA** | `4 Lightning Bolt` oppure `4x Lightning Bolt (LEA)` |
-| **Archidekt** | URL pubblico del deck, es. `https://archidekt.com/decks/123456` |
-| **CSV** | File con colonne `Quantity`/`Qty` e `Name`/`CardName`, separatore `,` o `;` |
-| **Moxfield** | Non supportato automaticamente (limitazione API). Usa l'export manuale e incolla il testo. |
+| **MTGA Text** | `4 Lightning Bolt` or `4x Lightning Bolt (LEA)` |
+| **Archidekt** | Public deck URL, e.g., `https://archidekt.com/decks/123456` |
+| **CSV** | Files with columns like `Quantity`/`Qty` and `Name`/`CardName`, using `,` or `;` as separators. |
+| **Moxfield** | Not automatically supported (API limitation). Use the manual export and paste the text instead. |
 
 ---
 
-## Test
+## Testing
 
 ```bash
 cd wishlist-service
@@ -101,7 +105,13 @@ mvn clean test
 
 ---
 
-## Note
+## License
 
-Questo è un progetto personale e non ha affiliazioni con CardTrader.  
-La creazione automatica di wishlist richiede un token valido con i permessi appropriati.
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+## Notes
+
+This is a personal hobby project and has no official affiliation with CardTrader.  
+Automated wishlist creation requires a valid token with appropriate permissions.

@@ -14,6 +14,7 @@ type AppResult = {
 export default function App() {
 	const [cardList, setCardList] = useState('');
 	const [listName, setListName] = useState('');
+	const [userToken, setUserToken] = useState('');
 	const [isLoading, setIsLoading] = useState(false);
 	const [result, setResult] = useState<AppResult | null>(null);
 
@@ -28,6 +29,7 @@ export default function App() {
 			const response = await axios.post('http://localhost:8080/api/v1/wishlists/import', {
 				cardList: cardList,
 				listName: listName,
+				userToken: userToken
 			});
 
 			setResult({
@@ -187,6 +189,21 @@ export default function App() {
 									onChange={(e) => setListName(e.target.value)}
 									placeholder="Lascia vuoto per nome automatico"
 									className="block w-full rounded-xl border border-slate-300 shadow-sm focus:border-ct-blue-500 focus:ring-4 focus:ring-ct-blue-500/20 sm:text-base p-3.5 bg-slate-50 text-slate-800 transition-all outline-none font-medium placeholder:text-slate-400 placeholder:font-normal"
+								/>
+							</div>
+
+							{/* User Token Input */}
+							<div className="group">
+								<label htmlFor="userToken" className="block text-sm font-semibold text-slate-700 mb-2 transition-colors group-focus-within:text-ct-blue-600">
+									Token Personale CardTrader <span className="text-slate-400 font-normal">(Opzionale)</span>
+								</label>
+								<input
+									id="userToken"
+									type="text"
+									value={userToken}
+									onChange={(e) => setUserToken(e.target.value)}
+									placeholder="Inserisci il tuo token cardtrader personale"
+									className="block w-full rounded-xl border border-slate-300 shadow-sm focus:border-ct-blue-500 focus:ring-4 focus:ring-ct-blue-500/20 sm:text-base p-3.5 bg-slate-50 text-slate-800 font-mono transition-all outline-none placeholder:text-slate-400 placeholder:font-sans"
 								/>
 							</div>
 

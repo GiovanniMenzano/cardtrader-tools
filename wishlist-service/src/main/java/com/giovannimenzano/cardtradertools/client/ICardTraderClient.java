@@ -6,6 +6,6 @@ import java.util.List;
 
 public interface ICardTraderClient {
 
-	WishlistResponse createWishlist(String name, List<CardEntry> cards, boolean isPublic);
+	WishlistResponse createWishlist(String name, List<CardEntry> cards, String userToken, boolean isPublic);
 
 }

@@ -12,5 +12,5 @@ public interface IWishlistService {
 			maxAttempts = 3,
 			backoff = @Backoff(delay = 1000, multiplier = 2)
 	)
-	WishlistResponse importWishlist(String input, String name, boolean isPublic);
+	WishlistResponse importWishlist(String input, String name, String userToken, boolean isPublic);
 }

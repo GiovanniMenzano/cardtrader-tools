@@ -66,7 +66,7 @@ class WishlistServiceTest {
 	@Test
 	@DisplayName("Dovrebbe lanciare eccezione se l'input manca")
 	void shouldThrowExceptionIfInputMissing() {
-		assertThatThrownBy(() -> wishlistService.importWishlist(null, "Name", false))
+		assertThatThrownBy(() -> wishlistService.importWishlist(null, "Name", "token", false))
 				.isInstanceOf(BusinessException.class)
 				.hasMessageContaining("Il campo 'cardList' non può essere vuoto");
 	}
@@ -80,14 +80,14 @@ class WishlistServiceTest {
 		WishlistResponse mockResponse = new WishlistResponse(true, "Ok", "123");
 
 		when(archidektParser.parse(url)).thenReturn(parseResult);
-		when(cardTraderClient.createWishlist(eq("Deck"), eq(mockCards), eq(false))).thenReturn(mockResponse);
+		when(cardTraderClient.createWishlist(eq("Deck"), eq(mockCards), eq("my-token"), eq(false))).thenReturn(mockResponse);
 
-		WishlistResponse response = wishlistService.importWishlist(url, "Deck", false);
+		WishlistResponse response = wishlistService.importWishlist(url, "Deck", "my-token", false);
 
 		assertThat(response).isNotNull();
 		assertThat(response.success()).isTrue();
 		verify(archidektParser).parse(url);
-		verify(cardTraderClient).createWishlist("Deck", mockCards, false);
+		verify(cardTraderClient).createWishlist("Deck", mockCards, "my-token", false);
 		verifyNoInteractions(csvParser, textFileParser, moxfieldParser);
 	}
 
@@ -105,7 +105,7 @@ class WishlistServiceTest {
 
 		when(archidektParser.parse(url)).thenThrow(new ArchidektException("Archidekt Down"));
 
-		assertThatThrownBy(() -> wishlistService.importWishlist(url, "Deck", false))
+		assertThatThrownBy(() -> wishlistService.importWishlist(url, "Deck", "token", false))
 				.isInstanceOf(ArchidektException.class)
 				.hasMessageContaining("Archidekt Down");
 
