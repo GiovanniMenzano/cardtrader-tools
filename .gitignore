@@ -1,0 +1,31 @@
+# Compiled and build output
+target/
+dist/
+node_modules/
+build/
+*.class
+
+# Environment and Secrets (IMPORTANT)
+.env
+secret.properties
+*.jks
+
+# IDE and Project specific files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# OS fixed files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Optional: ignore package-lock if you prefer to let it regenerate
+# package-lock.json

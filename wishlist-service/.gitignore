@@ -1,0 +1,20 @@
+# Build output
+target/
+
+# Environment config (contains secrets)
+.env
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Compiled classes
+*.class

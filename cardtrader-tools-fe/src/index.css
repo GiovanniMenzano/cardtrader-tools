@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+	--color-ct-blue-50: #eff6ff;
+	--color-ct-blue-100: #dbeafe;
+	--color-ct-blue-500: #3b82f6;
+	--color-ct-blue-600: #1565C0;
+	--color-ct-blue-700: #0D47A1;
+	--color-ct-blue-800: #1e3a8a;
+	--color-ct-dark: #1e293b;
+}
+
+body {
+	margin: 0;
+	background-color: #f8fafc;
+	font-family: 'Inter', system-ui, sans-serif;
+	color: #0f172a;
+	-webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeIn {
+	from { opacity: 0; transform: translateY(15px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+	animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
